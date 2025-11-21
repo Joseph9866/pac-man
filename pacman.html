@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+    <title>Pacman</title>
+    <link rel="stylesheet" type="text/css" href="styles.css" >
+    <style>
+      @font-face {
+        font-family: "Press Start";
+        src: url("/pacman_assets/prstartk.ttf") format("truetype");
+      }
+
+      body {
+        font-family: "Press Start", sans-serif;
+        background-color: #000;
+        color: #fff;
+        text-align: center;
+      }
+
+      nav {
+        background-color: #000;
+        padding: 10px;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        margin: 0 15px;
+        transition: color 0.5s;
+      }
+
+      nav a:hover {
+        color: #f9ed3f;
+      }
+
+      #insert-coin {
+        animation: blink 2s infinite;
+      }
+
+      hr {
+        border-color: #f9ed3f;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .high-scores {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        font-size: 40px;
+        font-weight: bold;
+      }
+
+      .high-scores table {
+        border-collapse: separate;
+        border-spacing: 30px 20px;
+        max-width: 600px;
+      }
+
+      .high-scores th,
+      .high-scores td {
+        padding: 1.5rem;
+      }
+
+      #high-scores h1 {
+        color: #f9ed3f;
+      }
+
+      .high-scores th {
+        color: white;
+      }
+
+      .high-scores tr:nth-of-type(1) {
+        color: #ffa002;
+      }
+      .high-scores tr:nth-of-type(2) {
+        color: #ff0401;
+      }
+      .high-scores tr:nth-of-type(3) {
+        color: #01f8f8;
+      }
+      .high-scores tr:nth-of-type(4) {
+        color: #ff60b0;
+      }
+      .high-scores tr:nth-of-type(5) {
+        color: #f9ed3f;
+      }
+      .high-scores tr:nth-of-type(6) {
+        color: #ff0401;
+      }
+      .high-scores tr:nth-of-type(7) {
+        color: #01f8f8;
+      }
+      .high-scores tr:nth-of-type(8) {
+        color: #ff60b0;
+      }
+      .high-scores tr:nth-of-type(9) {
+        color: #ffa002;
+      }
+      .high-scores tr:nth-of-type(10) {
+        color: #ff0401;
+      }
+
+      @keyframes chase {
+        0% {
+          transform: translateX(100vw);
+        }
+        100% {
+          transform: translateX(-100vw);
+        }
+      }
+
+      .chase-animation {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+        animation: chase 5s linear infinite;
+      }
+
+      #how-to-play p::first-line {
+        color: #f9ed3f;
+      }
+
+      .players {
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .character {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 10px 0;
+      }
+      .ghost {
+        width: 40px;
+        height: auto;
+        margin-right: 10px;
+      }
+
+      .icon {
+        width: 20px;
+        height: 20px;
+        display: inline-block;
+        margin-left: 10px;
+      }
+
+      .eaten-ghost {
+        background-image: url("/pacman_assets/Eaten.png");
+        background-size: cover;
+      }
+      .yellow-dot {
+        background-image: url("yellow-dot.png");
+        background-size: cover;
+      }
+      .small-dot {
+        background-image: url("small-dot.png");
+        background-size: cover;
+        width: 10px;
+        height: 10px;
+      }
+
+      .points {
+        margin-top: 20px;
+        font-size: 20px;
+        
+      }
+
+      .points-values{
+        padding: 10px;
+        text-align: center;
+      
+      }
+
+
+      .yellow-square1 {
+            width: 20px; 
+            height: 20px;
+            background-color: #f9ed3f;
+            
+        }
+
+
+        .yellow-square2 {
+            width: 10px; 
+            height: 10px;
+            background-color: #f9ed3f;
+            
+        }
+
+
+      .character:nth-of-type(1) {
+        color: #ff0401;
+      }
+      .character:nth-of-type(2) {
+        color: #ff60b0;
+      }
+      .character:nth-of-type(3) {
+        color: #01f8f8;
+      }
+      .character:nth-of-type(4) {
+        color: #ffa002;
+      }
+
+      .nick-name {
+        padding: 23px;
+      }
+    </style>
+  </head>
+  <hr>
+    <header>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#high-scores">High Scores</a>
+        <a href="#how-to-play">How to Play</a>
+        <a href="#players">Players</a>
+      </nav>
+    </header>
+
+    <section id="home">
+     <h1>
+      <img src="/pacman_assets/Pac_man_logo.png" alt="Pac-Man Logo" >
+
+     </h1> 
+
+      <div class="chase-animation">
+        <img src="/pacman_assets/Pacman-moving.gif" alt="Pac-Man" >
+        <img src="/pacman_assets/Pinky.png" alt="Pinky" >
+        <img src="/pacman_assets/Inky.png" alt="Inky" >
+        <img src="/pacman_assets/Blinky.png" alt="Blinky" >
+        <img src="/pacman_assets/Clyde.png" alt="Clyde" >
+      </div>
+
+      <p id="insert-coin">INSERT COINS</p>
+    </section>
+
+    <hr>
+
+    <section id="high-scores">
+      <h1>READY!</h1>
+      <h2>THE 10 BEST PLAYERS</h2>
+      <table class="high-scores">
+        <tr>
+          <th>RANK</th>
+          <th>SCORE</th>
+          <th>INITIALS</th>
+        </tr>
+        <tr class="rank-1">
+          <td>1ST</td>
+          <td>10,000</td>
+          <td>JRB</td>
+        </tr>
+        <tr class="rank-2">
+          <td>2ND</td>
+          <td>9,950</td>
+          <td>LAB</td>
+        </tr>
+        <tr class="rank-3">
+          <td>3RD</td>
+          <td>9,000</td>
+          <td>CJB</td>
+        </tr>
+        <tr class="rank-4">
+          <td>4TH</td>
+          <td>8,750</td>
+          <td>KED</td>
+        </tr>
+        <tr class="rank-5">
+          <td>5TH</td>
+          <td>8,500</td>
+          <td>JBB</td>
+        </tr>
+        <tr class="rank-6">
+          <td>6TH</td>
+          <td>7,750</td>
+          <td>SBB</td>
+        </tr>
+        <tr class="rank-7">
+          <td>7TH</td>
+          <td>7,250</td>
+          <td>MLB</td>
+        </tr>
+        <tr class="rank-8">
+          <td>8TH</td>
+          <td>6,850</td>
+          <td>AGD</td>
+        </tr>
+        <tr class="rank-9">
+          <td>9TH</td>
+          <td>6,500</td>
+          <td>KAD</td>
+        </tr>
+        <tr class="rank-10">
+          <td>10TH</td>
+          <td>6,250</td>
+          <td>BOB</td>
+        </tr>
+      </table>
+    </section>
+
+    <hr >
+
+    <section id="how-to-play">
+      <h2>How to Play</h2>
+      <p>
+        <span class="first-line">SIMPLY SCORE AS MANY POINTS AS YOU CAN.</span>
+        <br >
+        Eat the small dots all around the maze. <br >
+        Each dot is worth 10 points (240 total). Big points come when you eat
+        one of the four big flashing dots called Energizers, worth 50 points,
+        located in each corner of the maze.
+      </p>
+      <div class="chase-animation">
+        <img src="/pacman_assets/Pacman-moving.gif" alt="Pac-Man" >
+        <img src="/pacman_assets/Eaten.png" alt="Eaten Ghost" >
+        <img src="/pacman_assets/Eaten.png" alt="Eaten Ghost" >
+        <img src="/pacman_assets/Eaten.png" alt="Eaten Ghost" >
+        <img src="/pacman_assets/Eaten.png" alt="Eaten Ghost" >
+      </div>
+    </section>
+
+    <hr >
+
+    <section id="players" class="players">
+      <h1>PLAYERS</h1>
+      <h2>CHARACTER / NICKNAME</h2>
+
+      <div class="players">
+        <div class="character">
+          <img src="/pacman_assets/Blinky.png" alt="Blinky" class="ghost" >
+          <span class="nick-name">-SHADOW</span>
+          <span>"BLINKY"</span>
+        </div>
+        <div class="character">
+          <img src="/pacman_assets/Pinky.png" alt="Pinky" class="ghost" >
+          <span class="nick-name">-SPEEDY</span>
+          <span>"PINKY"</span>
+        </div>
+        <div class="character">
+          <img src="/pacman_assets/Inky.png" alt="Inky" class="ghost" >
+          <span class="nick-name">-BASHFUL</span>
+          <span>"INKY"</span>
+        </div>
+        <div class="character">
+          <img src="/pacman_assets/Clyde.png" alt="Clyde" class="ghost" >
+          <span class="nick-name">-POKEY</span>
+          <span>"CLYDE"</span>
+        </div>
+      </div>
+
+      <div class="points">
+        <div class="points-values">
+          200 PTS <span class="icon eaten-ghost"></span
+          ><span class="icon eaten-ghost"></span
+          ><span class="icon eaten-ghost"></span>
+        </div>
+        <div class="points-values">50 PTS <span class=" icon yellow-square1"></span></div>
+        <div class="points-values">10 PTS <span class="icon yellow-square2"></span></div>
+      </div>
+    </section>
+    <footer>
+      <p>THIS SITE HAS NO AFFIKIATION WITH THE ACTUAL PACMAN GAME</p>
+    </footer>
+  </body>
+</html>
